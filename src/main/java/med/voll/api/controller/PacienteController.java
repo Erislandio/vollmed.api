@@ -1,6 +1,9 @@
 package med.voll.api.controller;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -9,6 +12,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import jakarta.validation.Valid;
 import med.voll.api.models.paciente.Paciente;
+import med.voll.api.models.paciente.PacienteListagem;
 import med.voll.api.models.paciente.PacienteRecord;
 import med.voll.api.respository.PacienteRepository;
 
@@ -25,4 +29,9 @@ public class PacienteController {
         repository.save(new Paciente(entity));
     }
 
+    @SuppressWarnings("null")
+    @GetMapping
+    public Page<PacienteListagem> findAll(Pageable paginacao) {
+        return repository.findAll(paginacao).map(PacienteListagem::new);
+    }
 }
