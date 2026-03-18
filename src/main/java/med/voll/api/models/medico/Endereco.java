@@ -29,4 +29,28 @@ public class Endereco {
         this.cidade = record.cidade();
         this.uf = record.uf();
     }
+
+    public void atualizar(EnderecoRecord record) {
+        if(record.logradouro() != null) {
+            this.logradouro = record.logradouro();
+        }
+        if(record.bairro() != null) {
+            this.bairro = record.bairro();
+        }
+        if(record.cep() != null) {
+            this.cep = record.cep();
+        }
+        if(record.numero() != null) {
+            this.numero = record.numero();
+        }
+        if(record.complemento() != null) {
+            this.complemento = record.complemento();
+        }
+        if(record.cidade() != null) {
+            this.cidade = record.cidade();
+        }
+        if(record.uf() != null) {
+            this.uf = record.uf();
+        }
+    }
 }

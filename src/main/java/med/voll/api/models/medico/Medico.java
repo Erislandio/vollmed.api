@@ -42,4 +42,19 @@ public class Medico {
         this.especialidade = entity.especialidade();
         this.endereco = new Endereco(entity.endereco());
     }
+
+    public void atualizar(MedicoUpdateRecord entity) {
+        if(entity.nome() != null) {
+            this.nome = entity.nome();
+        }
+        if(entity.email() != null) {
+            this.email = entity.email();
+        }
+        if(entity.telefone() != null) {
+            this.telefone = entity.telefone();
+        }
+        if(entity.endereco() != null) {
+            this.endereco.atualizar(entity.endereco());
+        }
+    }
 }

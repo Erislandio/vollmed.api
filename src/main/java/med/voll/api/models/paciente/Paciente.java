@@ -36,4 +36,19 @@ public class Paciente {
         this.cpf = record.cpf();
         this.endereco = new Endereco(record.endereco());
     }
+
+    public void atualizar(PacienteAtualizarRecord record) {
+        if (record.nome() != null) {
+            this.nome = record.nome();
+        }
+        if (record.email() != null) {
+            this.email = record.email();
+        }
+        if (record.telefone() != null) {
+            this.telefone = record.telefone();
+        }
+        if (record.endereco() != null) {
+            this.endereco.atualizar(record.endereco());
+        }
+    }
 }
